@@ -1,10 +1,11 @@
-{ config, pkgs, self, ... }:
+{ config, pkgs, self, catppuccin, ... }:
 
 {
 	imports = [
 		./shell.nix
 		./git.nix
 		./programs.nix
+		catppuccin.homeModules.catppuccin
 	];
 
 	home.username = "birb";

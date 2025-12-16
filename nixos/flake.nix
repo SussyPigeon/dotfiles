@@ -13,7 +13,7 @@
 		catppuccin.url = "github:catppuccin/nix";
 	};
 
-	outputs = { self, nixpkgs, home-manager, ...} @ inputs: let
+	outputs = { self, nixpkgs, catppuccin, home-manager, ...} @ inputs: let
 		system = "x86_64-linux";
 		user = "birb";
 		repoPath = "/home/${user}/dotfiles/nixos/";
@@ -26,12 +26,14 @@
 					./hosts/birb
 					./modules/system
 
+
+					catppuccin.nixosModules.catppuccin
 					home-manager.nixosModules.home-manager
 					{
 						home-manager = {
 							useGlobalPkgs = true;
 							useUserPackages = true;
-							extraSpecialArgs = { inherit self inputs user repoPath; };
+							extraSpecialArgs = { inherit self inputs user repoPath catppuccin; };
 							users.birb = import ./modules/home;
 						};
 					}
