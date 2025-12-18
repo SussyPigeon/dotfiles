@@ -6,14 +6,27 @@
 		nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.11";
 
 		home-manager = {
-			url = "github:nix-community/home-manager";
+			url = "github:nix-community/home-manager/master";
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
-		catppuccin.url = "github:catppuccin/nix";
+		quickshell = {
+			url = "git+https://git.outfoxxed.me/quickshell/quickshell";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
+		dms = {
+			url = "github:AvengeMedia/DankMaterialShell/stable";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
+		niri = {
+			url = "github:sodiboo/niri-flake";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
 	};
 
-	outputs = { self, nixpkgs, catppuccin, home-manager, ...} @ inputs: let
+	outputs = { self, nixpkgs, home-manager, ...} @ inputs: let
 		system = "x86_64-linux";
 		user = "birb";
 		repoPath = "/home/${user}/dotfiles/nixos/";
@@ -26,14 +39,12 @@
 					./hosts/birb
 					./modules/system
 
-
-					catppuccin.nixosModules.catppuccin
 					home-manager.nixosModules.home-manager
 					{
 						home-manager = {
 							useGlobalPkgs = true;
 							useUserPackages = true;
-							extraSpecialArgs = { inherit self inputs user repoPath catppuccin; };
+							extraSpecialArgs = { inherit self inputs user repoPath; };
 							users.birb = import ./modules/home;
 						};
 					}

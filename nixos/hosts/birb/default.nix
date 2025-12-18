@@ -1,13 +1,39 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
 	imports = [
 		./hardware-configuration.nix
+		inputs.dms.nixosModules.greeter
 	];
 
 	boot.loader.grub.enable = true;
 	boot.loader.grub.device = "/dev/sda";
 	boot.loader.grub.useOSProber = true;
+
+	hardware = {
+		graphics.enable = true;
+		# nvidia.open = true;
+	};
+	services.xserver = {
+		enable = true;
+		# videoDrivers = [ "nvidia" ];
+		
+		displayManager = {
+			gdm.wayland = true;
+		};
+		
+		xkb = {
+			layout = "us";
+			variant = "";
+		};
+	};
+
+	programs.niri.enable = true;
+	# services.greetd.enable = true;
+	# services.displayManager.dms-greeter = {
+	# 	enable = true;
+	# 	compositor.name = "niri";
+	# };
 
 	networking.hostName = "birb";
 	networking.networkmanager.enable = true;
@@ -40,6 +66,10 @@
 		extraGroups = [ "networkmanager" "wheel" ];
 		shell = pkgs.zsh;
 	};
+
+	environment.systemPackages = with pkgs; [
+		greetd
+	];
 
 	nixpkgs.config.allowUnfree = true;
 
