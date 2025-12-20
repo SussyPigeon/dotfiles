@@ -2,11 +2,14 @@
 
 {
 	home.packages = with pkgs; [
-		neovim
+		# neovim
 		lazygit
+		lua
+		python314
+		tree-sitter
+		ripgrep
 
 		eza
-		ripgrep
 		fd
 		fzf
 		bat
@@ -17,13 +20,11 @@
 		unzip
 		nodejs
 
-		lua-language-server
 		nil
 		nodePackages.typescript-language-server
 		nodePackages.bash-language-server
 		pyright
 
-		stylua
 		black
 		nixpkgs-fmt
 	];

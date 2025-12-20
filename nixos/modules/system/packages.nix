@@ -8,4 +8,11 @@
 		git
 		kitty
 	];
+
+	programs.nix-ld.enable = true;
+	programs.nix-ld.libraries = with pkgs; [
+		gcc
+		nodejs
+		unzip
+	];
 }
