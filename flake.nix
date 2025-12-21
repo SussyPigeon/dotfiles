@@ -29,7 +29,7 @@
 	outputs = { self, nixpkgs, home-manager, ...} @ inputs: let
 		system = "x86_64-linux";
 		user = "birb";
-		repoPath = "/home/${user}/dotfiles/nixos/";
+		repoPath = "/home/${user}/dotfiles/";
 	in {
 		nixosConfigurations = {
 			birb = nixpkgs.lib.nixosSystem {

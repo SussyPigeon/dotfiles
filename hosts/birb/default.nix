@@ -53,9 +53,9 @@
 		LC_TIME = "en_US.UTF-8";
 	};
 
-	# fonts.packages = with pkgs; [
-	# 	nerd-fonts.jetbrains-mono
-	# ];
+	fonts.packages = with pkgs; [
+		maple-mono.NF-CN-unhinted
+	];
 
 	nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
