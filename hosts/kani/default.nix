@@ -21,19 +21,15 @@
 		};
 	};
 
-	services.displayManager = {
-		gdm.wayland = true;
-	};
-
 	programs.niri.enable = true;
 	environment.variables = {
 		NIXOS_OZONE_WL = "1";
 	};
-	# services.greetd.enable = true;
-	# services.displayManager.dms-greeter = {
-	# 	enable = true;
-	# 	compositor.name = "niri";
-	# };
+	services.displayManager.dms-greeter = {
+		enable = true;
+		compositor.name = "niri";
+		configHome = "/home/kani/";
+	};
 
 	networking.hostName = "kani";
 	networking.networkmanager.enable = true;
@@ -75,5 +71,5 @@
 
 	programs.zsh.enable = true;
 
-	system.stateVersion = "25.11";
+	system.stateVersion = "26.05";
 }
