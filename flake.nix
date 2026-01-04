@@ -27,16 +27,12 @@
 	};
 
 	outputs = { self, nixpkgs, home-manager, ...} @ inputs: let
-		system = "x86_64-linux";
-		user = "birb";
-		repoPath = "/home/${user}/dotfiles/";
-	in {
-		nixosConfigurations = {
-			birb = nixpkgs.lib.nixosSystem {
+		mkSystem = { user, system, extras ? [] }:
+			nixpkgs.lib.nixosSystem {
 				inherit system;
-				specialArgs = { inherit self inputs user repoPath; };
+				specialArgs = { inherit self inputs user; };
 				modules = [
-					./hosts/birb
+					./hosts/${user}
 					./modules/system
 
 					home-manager.nixosModules.home-manager
@@ -44,11 +40,21 @@
 						home-manager = {
 							useGlobalPkgs = true;
 							useUserPackages = true;
-							extraSpecialArgs = { inherit self inputs user repoPath; };
-							users.birb = import ./modules/home;
+							extraSpecialArgs = { inherit self inputs user; };
+							users.${user} = import ./modules/home;
 						};
 					}
-				];
+				] ++ extras;
+			};
+	in {
+		nixosConfigurations = {
+			birb = mkSystem {
+				user = "birb";
+				system = "x86_64-linux";
+			};
+			kani = mkSystem {
+				user = "kani";
+				system = "aarch64-linux";
 			};
 		};
 	};
