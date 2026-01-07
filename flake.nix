@@ -32,6 +32,7 @@
 				inherit system;
 				specialArgs = { inherit self inputs user; };
 				modules = [
+					./hosts/common.nix
 					./hosts/${user}
 					./modules/system
 
