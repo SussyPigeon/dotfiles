@@ -7,6 +7,7 @@
 		curl
 		git
 		kitty
+		ghostty
 	];
 
 	programs.nix-ld.enable = true;
