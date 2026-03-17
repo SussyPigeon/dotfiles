@@ -16,8 +16,6 @@
 
 		shellAliases = {
 			cls = "clear";
-			vi = "nvim";
-			vim = "nvim";
 			lg = "lazygit";
 
 			ls = "eza --icons --color=always --group-directories-first";
