@@ -1,6 +1,10 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
+	imports = [
+		inputs.zen-browser.homeModules.beta
+	];
+
 	home.packages = with pkgs; [
 		lazygit
 		eza
@@ -9,16 +13,23 @@
 		unzip
 	];
 
-	programs.lazygit = {
-		enable = true;
-	};
+	programs = {
+		lazygit = {
+			enable = true;
+		};
 
-	programs.fzf = {
-		enable = true;
-		enableZshIntegration = true;
-	};
+		fzf = {
+			enable = true;
+			enableZshIntegration = true;
+		};
 
-	programs.bat = {
-		enable = true;
+		bat = {
+			enable = true;
+		};
+
+		zen-browser = {
+			enable = true;
+			setAsDefaultBrowser = true;
+		};
 	};
 }
