@@ -1,10 +1,6 @@
 { config, pkgs, user, inputs, ... }:
 
 {
-	imports = [
-		inputs.dms.nixosModules.greeter
-	];
-
 	services.xserver = {
 		enable = true;
 		

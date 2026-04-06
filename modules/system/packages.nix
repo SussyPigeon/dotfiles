@@ -7,7 +7,7 @@
 		curl
 		git
 		kitty
-		ghostty
+		alacritty
 	];
 
 	programs.nix-ld.enable = true;
@@ -16,4 +16,16 @@
 		nodejs
 		unzip
 	];
+
+	programs.dms-shell = {
+		enable = true;
+
+		systemd = {
+			enable = true;
+			restartIfChanged = true;
+		};
+
+		enableDynamicTheming = true;
+		enableClipboardPaste = true;
+	};
 }
