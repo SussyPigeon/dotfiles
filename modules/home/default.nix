@@ -2,11 +2,12 @@
 
 {
 	imports = [
-		./shell.nix
 		./git.nix
 		./programs.nix
 		./wayland.nix
+
 		./LazyVim
+		./terminal
 	];
 
 	home.username = user;
