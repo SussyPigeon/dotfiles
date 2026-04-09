@@ -1,32 +1,24 @@
 return {
   {
     "mason-org/mason.nvim",
-    enable = false,
+    enabled = false,
   },
   {
     "mason-org/mason-lspconfig.nvim",
-    enable = false,
+    enabled = false,
   },
   {
     "neovim/nvim-lspconfig",
-    opts = {
-      servers = {
-        nil_ls = {},
-        lua_ls = {
-          setting = {
-            Lua = {
-              workspace = {
-                checkThirdParty = false,
-              },
-            },
-          },
-        },
-        tsserver = {},
-        bashls = {},
-        pyright = {},
-        clangd = {},
-        rust_analyzer = {},
-      },
-    },
+    opts = function(_, opts)
+      opts.servers = opts.servers or {}
+      opts.servers.nil_ls = {}
+      opts.servers.lua_ls = {}
+      opts.servers.tsserver = {}
+      opts.servers.bashls = {}
+      opts.servers.pyright = {}
+      opts.servers.clangd = {}
+      opts.servers.rust_analyzer = {}
+      return opts
+    end,
   },
 }

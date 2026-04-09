@@ -9,7 +9,7 @@
 
 		oh-my-zsh = {
 			enable = true;
-			plugins = [ "git" "z" ];
+			plugins = [ "git" "z" "direnv" ];
 			theme = "powerlevel10k/powerlevel10k";
 			custom = "$HOME/.oh-my-zsh/custom";
 		};
@@ -44,7 +44,9 @@
 			# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh
 			[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-			fastfetch
+			if command -v fastfetch > /dev/null; then
+				fastfetch
+			fi 
 		'';
 	};
 }

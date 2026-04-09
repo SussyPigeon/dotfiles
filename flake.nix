@@ -19,38 +19,49 @@
 		};
 	};
 
-	outputs = { self, nixpkgs, home-manager, ...} @ inputs: let
-		mkSystem = { user, system, extras ? [] }:
-			nixpkgs.lib.nixosSystem {
-				inherit system;
-				specialArgs = { inherit self inputs user; };
-				modules = [
-					./hosts/common.nix
-					./hosts/${user}
-					./modules/system
+	outputs = { self, nixpkgs, home-manager, ...} @ inputs:
+		let
+			mkSystem = { user, system, extras ? [] }:
+				nixpkgs.lib.nixosSystem {
+					inherit system;
+					specialArgs = { inherit self inputs user; };
+					modules = [
+						./hosts/common.nix
+						./hosts/${user}
+						./modules/system
 
-					home-manager.nixosModules.home-manager
-					{
-						home-manager = {
-							useGlobalPkgs = true;
-							useUserPackages = true;
-							extraSpecialArgs = { inherit self inputs user; };
-							users.${user} = import ./modules/home;
-							backupFileExtension = "backup";
-						};
-					}
-				] ++ extras;
+						home-manager.nixosModules.home-manager
+						{
+							home-manager = {
+								useGlobalPkgs = true;
+								useUserPackages = true;
+								extraSpecialArgs = { inherit self inputs user; };
+								users.${user} = import ./modules/home;
+								backupFileExtension = "backup";
+							};
+						}
+					] ++ extras;
+				};
+
+		in {
+			nixosConfigurations = {
+				birb = mkSystem {
+					user = "birb";
+					system = "x86_64-linux";
+				};
+				kani = mkSystem {
+					user = "kani";
+					system = "aarch64-linux";
+				};
 			};
-	in {
-		nixosConfigurations = {
-			birb = mkSystem {
-				user = "birb";
-				system = "x86_64-linux";
-			};
-			kani = mkSystem {
-				user = "kani";
-				system = "aarch64-linux";
-			};
-		};
+
+			devShells = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system:
+				let pkgs = nixpkgs.legacyPackages.${system}; in
+				{
+					default = pkgs.mkShell {
+						buildInputs = with pkgs; [ nil nixpkgs-fmt lua-language-server ];
+					};
+				}
+			);
 	};
 }
