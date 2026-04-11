@@ -16,9 +16,9 @@
       fsType = "ext4";
     };
 
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/074220aa-5767-494d-95eb-92f133610207"; }
-    ];
+  # swapDevices =
+  #   [ { device = "/dev/disk/by-uuid/074220aa-5767-494d-95eb-92f133610207"; }
+  #   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }

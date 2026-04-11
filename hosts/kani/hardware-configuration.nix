@@ -22,9 +22,9 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/25cdf3af-1b43-461c-9334-2159aba23680"; }
-    ];
+  # swapDevices =
+  #   [ { device = "/dev/disk/by-uuid/25cdf3af-1b43-461c-9334-2159aba23680"; }
+  #   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
 }
