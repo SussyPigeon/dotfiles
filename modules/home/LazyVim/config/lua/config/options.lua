@@ -12,6 +12,8 @@ vim.opt.smarttab = true
 -- Line number settings
 vim.opt.relativenumber = false
 
+vim.opt.termguicolors = true
+
 -- Clipboard settings
 if vim.fn.has("wsl") == 1 then
   vim.g.clipboard = {

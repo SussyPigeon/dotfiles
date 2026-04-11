@@ -7,6 +7,7 @@
 		settings = {
 			background-opacity = 0.75;
 			background-blur = true;
+			theme = "dankcolors";
 		};
 	};
 }
