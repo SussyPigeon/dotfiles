@@ -11,6 +11,8 @@
 		bat
 		tree
 		unzip
+		inputs.tree-sitter.packages.${pkgs.system}.cli
+		imagemagick
 	];
 
 	programs = {

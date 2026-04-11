@@ -8,6 +8,10 @@
 			layout = "us";
 			variant = "";
 		};
+
+		resolutions = [
+			{x=1920; y=1080;}
+		];
 	};
 
 	programs.niri.enable = true;

@@ -10,12 +10,21 @@
 			inputs.nixpkgs.follows = "nixpkgs";
 		};
 
+		quickshell = {
+			url = "git+https://git.outfoxxed.me/quickshell/quickshell";
+			inputs.nixpkgs.follows = "nixpkgs";
+		};
+
 		zen-browser = {
 			url = "github:0xc000022070/zen-browser-flake";
 			inputs = {
 				nixpkgs.follows = "nixpkgs";
 				home-manager.follows = "home-manager";
 			};
+		};
+
+		tree-sitter = {
+			url = "github:tree-sitter/tree-sitter/v0.26.8";
 		};
 	};
 

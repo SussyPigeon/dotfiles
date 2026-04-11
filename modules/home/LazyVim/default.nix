@@ -7,7 +7,6 @@
 		vimAlias = true;
 
 		extraPackages = with pkgs; [
-			tree-sitter
 			ripgrep
 			fd
 			fzf
@@ -15,6 +14,10 @@
 			nil
 			nixpkgs-fmt
 		];
+
+		# to adopt the new default behavior warning:
+		withPython3 = false;
+		withRuby = false;
 	};
 
 	xdg.configFile."nvim" = {
